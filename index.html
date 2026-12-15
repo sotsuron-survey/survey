@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外食の店選びに関するアンケート</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 48px 16px; color: #222; }
+  a { color: #1a73e8; }
+</style>
+</head>
+<body>
+<p id="msg">アンケートを開いています…</p>
+<p style="font-size:14px"><a id="go" href="#">開かない場合はこちらを押してください</a></p>
+<noscript><p>このページを表示するにはJavaScriptを有効にしてください。</p></noscript>
+<script>
+  // 4つのグループのフォーム（G1〜G4）。開いた人ごとに、この中から完全ランダムに1つを選ぶ。
+  var FORMS = [
+    "https://docs.google.com/forms/d/e/1FAIpQLScTRxtxh_aVpIkYyQCYwytHbxDpTFlFR6zSZrlD3odZLdVtUw/viewform", // G1
+    "https://docs.google.com/forms/d/e/1FAIpQLSfV1H5u27BFNzSXwLfpFCRvpOAgiLStskOefQDdRLyMdr08hg/viewform", // G2
+    "https://docs.google.com/forms/d/e/1FAIpQLSdHtR--wwXJFP5qg0_rbWhU4IvQyYfmdwXJp1ARdNURxeyG6Q/viewform", // G3
+    "https://docs.google.com/forms/d/e/1FAIpQLSc-BqCZLWKG4qL8aUI4-I6wwHBUGL3zGa6r_mxOh3BpfIgx0A/viewform"  // G4
+  ];
+  var KEY = "ramen_survey_random_v1";
+
+  function pick() {
+    // できるだけ偏りのない乱数を使う
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return FORMS[a[0] % FORMS.length];
+    }
+    return FORMS[Math.floor(Math.random() * FORMS.length)];
+  }
+
+  // 同じ端末で開き直したときは、最初と同じフォームを開く
+  var url = null;
+  try { url = localStorage.getItem(KEY); } catch (e) {}
+  if (!url || FORMS.indexOf(url) < 0) {
+    url = pick();
+    try { localStorage.setItem(KEY, url); } catch (e) {}
+  }
+  document.getElementById("go").href = url;
+  location.replace(url);
+</script>
+</body>
+</html>
